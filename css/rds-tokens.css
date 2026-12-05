@@ -1,0 +1,118 @@
+/* ==========================================================================
+   Richwealth Design System (RDS) — design tokens  ·  v0.1 DRAFT (awaiting CEO approval)
+   Single source of truth for every Richwealth web page, portal and dashboard.
+   Rule: components and pages use SEMANTIC tokens (--rw-bg, --rw-text …), never raw hex.
+   Light is the default. Dark = navy surfaces + gold accents, apps & dashboards only.
+   ========================================================================== */
+
+:root {
+  /* ---- Primitives (brand) ------------------------------------------------ */
+  --rw-gold-300: #E3CB86;
+  --rw-gold-500: #C9A84C;   /* brand gold: rules, frames, icons, fills. NOT body text on light */
+  --rw-gold-700: #8A6D1F;   /* gold for TEXT on light surfaces (WCAG AA) */
+  --rw-navy-900: #0E1830;
+  --rw-navy-800: #1C2B46;   /* brand navy: text, headers */
+  --rw-navy-700: #2A3D5E;
+  --rw-cream-50:  #FBF7EC;
+  --rw-cream-100: #F5ECD6;
+  --rw-cream-200: #ECDDB7;
+  --rw-green-800: #0D4A2F;  /* secondary: Vishram Dwarka, real estate, ACA only */
+  --rw-neutral-0:   #FFFFFF;
+  --rw-neutral-50:  #F7F6F3;
+  --rw-neutral-200: #E3E0D8;
+  --rw-neutral-500: #6B6E78;
+  --rw-neutral-700: #3F434D;
+
+  /* ---- Semantic: light -------------------------------------------------- */
+  --rw-bg:            #F7F5EF;            /* page */
+  --rw-surface:       #FFFFFF;            /* panels, tables */
+  --rw-surface-alt:   var(--rw-cream-50); /* highlighted panel, selected row */
+  --rw-border:        #E4DFD2;
+  --rw-border-strong: #CFC6AE;
+  --rw-text:          var(--rw-navy-800);
+  --rw-text-muted:    #5A6172;            /* 6.0:1 on white */
+  --rw-text-accent:   var(--rw-gold-700);
+  --rw-accent:        var(--rw-gold-500);
+  --rw-primary:       var(--rw-navy-800); /* primary button fill */
+  --rw-on-primary:    #FFFFFF;
+  --rw-focus:         #2F5FB3;            /* focus ring — blue so it is never mistaken for decoration */
+
+  /* status — always paired with an icon + word, never colour alone */
+  --rw-ok:        #1F7A4D;  --rw-ok-bg:        #E6F3EC;
+  --rw-warn:      #8A5A00;  --rw-warn-bg:      #FBF0D9;
+  --rw-danger:    #A1312B;  --rw-danger-bg:    #F8E6E4;  /* apps only; print keeps the "no red" rule */
+  --rw-info:      #2F5FB3;  --rw-info-bg:      #E7EEF9;
+
+  /* charts — validated (dataviz validator, light on #FFFFFF: all 5 checks PASS) */
+  --rw-chart-1: #3D63A8;  /* navy-blue  */
+  --rw-chart-2: #B8862A;  /* gold       */
+  --rw-chart-3: #8E63C0;  /* violet     */
+  --rw-chart-4: #2E8B5E;  /* green      */
+  --rw-chart-grid: #ECE8DE;
+  --rw-chart-axis: #8C909A;
+
+  /* ---- Typography ------------------------------------------------------- */
+  --rw-font-display: "Playfair Display", "Noto Serif Gujarati", "Noto Serif Devanagari", Georgia, serif;
+  --rw-font-ui: "Noto Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", system-ui, sans-serif;
+  /* One superfamily for UI so English, ગુજરાતી and हिन्दी share x-height and weight. */
+  --rw-text-xs:  0.875rem;   /* 14px — legal notes only, never data */
+  --rw-text-sm:  0.9375rem;  /* 15px — minimum for anything a client reads */
+  --rw-text-md:  1.0625rem;  /* 17px — base body (senior-friendly) */
+  --rw-text-lg:  1.25rem;
+  --rw-text-xl:  1.5rem;
+  --rw-text-2xl: 2rem;
+  --rw-text-3xl: 2.75rem;
+  --rw-leading-body: 1.6;    /* Indic scripts need the extra room */
+  --rw-leading-tight: 1.2;
+
+  /* ---- Space, radius, elevation, motion -------------------------------- */
+  --rw-space-1: 4px;  --rw-space-2: 8px;  --rw-space-3: 12px; --rw-space-4: 16px;
+  --rw-space-5: 24px; --rw-space-6: 32px; --rw-space-7: 48px; --rw-space-8: 64px;
+  --rw-radius-sm: 6px;    /* inputs, buttons */
+  --rw-radius-md: 10px;   /* panels */
+  --rw-radius-pill: 999px;/* status chips only */
+  --rw-shadow-1: 0 1px 2px rgba(28,43,70,.06);
+  --rw-shadow-2: 0 6px 24px rgba(28,43,70,.08);  /* overlays only (menus, dialogs) */
+  --rw-touch: 48px;       /* minimum tap target */
+  --rw-ease: cubic-bezier(.2,.7,.2,1);
+  --rw-dur-fast: 120ms; --rw-dur: 200ms; --rw-dur-slow: 320ms;
+  --rw-content-max: 1240px;
+  --rw-measure: 68ch;
+
+  color-scheme: light;
+}
+
+/* ---- Semantic: dark (apps & dashboards only) -------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --rw-bg: #0E1830; --rw-surface: #13203A; --rw-surface-alt: #182844;
+    --rw-border: #263655; --rw-border-strong: #34476B;
+    --rw-text: #EEF0F4; --rw-text-muted: #A9B2C4; --rw-text-accent: #D9B865;
+    --rw-accent: #CDAE58; --rw-primary: #D9B865; --rw-on-primary: #0E1830; --rw-focus: #8FB2F0;
+    --rw-ok: #5FC48E; --rw-ok-bg: #12352A; --rw-warn: #E5B95A; --rw-warn-bg: #3A2E12;
+    --rw-danger: #EE8A82; --rw-danger-bg: #3C1E1F; --rw-info: #8FB2F0; --rw-info-bg: #1A2C4E;
+    --rw-chart-1: #5B83CF; --rw-chart-2: #BD8F2E; --rw-chart-3: #9C78D0; --rw-chart-4: #3FA373;
+    --rw-chart-grid: #22314F; --rw-chart-axis: #8391AB;
+    --rw-shadow-1: 0 1px 2px rgba(0,0,0,.3); --rw-shadow-2: 0 8px 28px rgba(0,0,0,.4);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --rw-bg: #0E1830; --rw-surface: #13203A; --rw-surface-alt: #182844;
+  --rw-border: #263655; --rw-border-strong: #34476B;
+  --rw-text: #EEF0F4; --rw-text-muted: #A9B2C4; --rw-text-accent: #D9B865;
+  --rw-accent: #CDAE58; --rw-primary: #D9B865; --rw-on-primary: #0E1830; --rw-focus: #8FB2F0;
+  --rw-ok: #5FC48E; --rw-ok-bg: #12352A; --rw-warn: #E5B95A; --rw-warn-bg: #3A2E12;
+  --rw-danger: #EE8A82; --rw-danger-bg: #3C1E1F; --rw-info: #8FB2F0; --rw-info-bg: #1A2C4E;
+  --rw-chart-1: #5B83CF; --rw-chart-2: #BD8F2E; --rw-chart-3: #9C78D0; --rw-chart-4: #3FA373;
+  --rw-chart-grid: #22314F; --rw-chart-axis: #8391AB;
+  --rw-shadow-1: 0 1px 2px rgba(0,0,0,.3); --rw-shadow-2: 0 8px 28px rgba(0,0,0,.4);
+  color-scheme: dark;
+}
+
+/* Senior mode: one switch makes everything ~12% larger */
+:root[data-size="large"] { font-size: 112.5%; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --rw-dur-fast: 0ms; --rw-dur: 0ms; --rw-dur-slow: 0ms; }
+}
