@@ -1,0 +1,45 @@
+/* Client Feedback form theme: Racing green + antique gold on ivory.
+   Set by Jiten Modhvadia (CEO) on 5-Dec-2026 for feedback.richwealth.in only.
+   Overrides RDS-Web v1.0 semantic tokens; components keep reading the same token names. */
+:root {
+  --rw-green-900: #0B3D2E;   /* racing green: headings, main buttons, selected states */
+  --rw-ivory:     #F4F2EC;   /* page background */
+  --rw-parchment: #FBFAF7;   /* cards */
+  --rw-antique:   #B8955A;   /* thin lines, stars, progress bar only; never large fills */
+  --rw-antique-text: #7A5E30;/* gold as TEXT on light (AA contrast) */
+
+  --rw-bg:            var(--rw-ivory);
+  --rw-surface:       var(--rw-parchment);
+  --rw-surface-alt:   #EEF1EC;            /* selected option: faint green tint */
+  --rw-border:        #E2DDD0;
+  --rw-border-strong: #C9C1AC;
+  --rw-text:          #1B2A24;
+  --rw-heading:       var(--rw-green-900);
+  --rw-text-muted:    #56625C;
+  --rw-text-accent:   var(--rw-antique-text);
+  --rw-accent:        var(--rw-antique);
+  --rw-primary:       var(--rw-green-900);
+  --rw-on-primary:    var(--rw-parchment);
+
+  --rw-font-display: "Fraunces", "Noto Serif Gujarati", "Noto Serif Devanagari", Georgia, serif;
+  --rw-font-ui: "Manrope", "Noto Sans Gujarati", "Noto Sans Devanagari", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --rw-bg: #0A1F18; --rw-surface: #10291F; --rw-surface-alt: #163428;
+    --rw-border: #21402F; --rw-border-strong: #2E5240;
+    --rw-text: #EEF0EA; --rw-heading: #F4F2EC; --rw-text-muted: #A9B8AF;
+    --rw-text-accent: #D2B47E; --rw-accent: #C3A169;
+    --rw-primary: #E6EFE9; --rw-on-primary: #0B3D2E;
+  }
+}
+:root[data-theme="dark"] {
+  --rw-bg: #0A1F18; --rw-surface: #10291F; --rw-surface-alt: #163428;
+  --rw-border: #21402F; --rw-border-strong: #2E5240;
+  --rw-text: #EEF0EA; --rw-heading: #F4F2EC; --rw-text-muted: #A9B8AF;
+  --rw-text-accent: #D2B47E; --rw-accent: #C3A169;
+  --rw-primary: #E6EFE9; --rw-on-primary: #0B3D2E;
+}
+h1, h2, h3, .q legend .pri, .q > label .pri { color: var(--rw-heading); }
+/* numbers in Fraunces */
+.progress p, .nps .opt, .rw-num { font-family: var(--rw-font-display); font-variant-numeric: tabular-nums lining-nums; }
