@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Richwealth Client Feedback</title>
+<meta name="description" content="Tell the Richwealth founders how we look after you. English, ગુજરાતી, हिन्दी.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Noto+Sans:wght@400;600&family=Noto+Sans+Gujarati:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Gujarati:wght@600&family=Noto+Serif+Devanagari:wght@600&display=swap" rel="stylesheet">
+<!-- RDS-Web v1.0 tokens + components, copied from richwealth-design-standard on 5-Dec-2026 -->
+<link rel="stylesheet" href="css/rds-tokens.css">
+<link rel="stylesheet" href="css/rds-components.css">
+<style>
+  html { -webkit-text-size-adjust: 100%; }
+  body.rw { min-height: 100vh; overflow-x: hidden; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: var(--rw-space-5) var(--rw-space-4) var(--rw-space-8); }
+  .rw-topbar { padding: var(--rw-space-2) var(--rw-space-4); flex-wrap: wrap; }
+  .rw-logo { height: 40px; }
+  @media (max-width: 640px) { .rw-topbar { position: static; } }
+  .tools { display: flex; gap: var(--rw-space-2); flex-wrap: wrap; }
+  .rw-seg button { min-height: 48px; min-width: 48px; font-size: var(--rw-text-sm); }
+
+  /* two-language text: chosen language first, second language beneath */
+  .pri { display: block; }
+  .sec { display: block; color: var(--rw-text-muted); font-size: max(15px, .9em); font-weight: 400; margin-top: 2px; }
+  .rw-h1 .sec, h2 .sec { font-family: var(--rw-font-ui); font-size: var(--rw-text-md); margin-top: 6px; }
+
+  /* progress */
+  .progress { margin: 0 0 var(--rw-space-5); }
+  .progress p { margin: 0 0 6px; font-size: var(--rw-text-sm); color: var(--rw-text-muted); }
+  .bar { height: 6px; background: var(--rw-border); border-radius: 3px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--rw-accent); transition: width var(--rw-dur) var(--rw-ease); }
+
+  .section-head { margin-bottom: var(--rw-space-5); }
+  .section-head h2 { font: 600 var(--rw-text-2xl)/1.2 var(--rw-font-display); margin: 0 0 var(--rw-space-3); }
+  .section-head .intro { margin: 0; max-width: var(--rw-measure); }
+
+  /* question block: flat, separated by hairlines, not stacked cards */
+  .q { padding: var(--rw-space-5) 0; border-top: 1px solid var(--rw-border); }
+  .q:first-of-type { border-top: 0; padding-top: 0; }
+  .q > .label { font-weight: 600; font-size: var(--rw-text-lg); line-height: 1.4; margin: 0 0 var(--rw-space-3); }
+  .q > .label .sec { font-size: var(--rw-text-md); }
+  .req-mark { color: var(--rw-text-accent); font-weight: 600; }
+  .q .rw-hint { margin: -4px 0 var(--rw-space-3); }
+  .q .rw-hint .sec { font-size: var(--rw-text-sm); }
+  .err { display: none; margin-top: var(--rw-space-3); color: var(--rw-danger); font-weight: 600; font-size: var(--rw-text-sm); align-items: center; gap: 6px; }
+  .q.invalid .err { display: flex; }
+  .err svg { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 2.2; }
+
+  /* tick options */
+  .opts { display: grid; gap: var(--rw-space-2); grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+  .opts.scale { grid-template-columns: repeat(auto-fill, minmax(min(100%, 128px), 1fr)); }
+  .opt {
+    display: flex; align-items: flex-start; gap: var(--rw-space-3); min-height: var(--rw-touch);
+    padding: 12px var(--rw-space-4); border: 1px solid var(--rw-border-strong); border-radius: var(--rw-radius-sm);
+    background: var(--rw-surface); cursor: pointer; line-height: 1.4;
+    transition: background var(--rw-dur-fast) var(--rw-ease), border-color var(--rw-dur-fast) var(--rw-ease);
+  }
+  .opt:hover { background: var(--rw-surface-alt); }
+  .opt input {
+    appearance: none; -webkit-appearance: none; flex: none; width: 22px; height: 22px; margin: 1px 0 0;
+    border: 2px solid var(--rw-border-strong); background: var(--rw-surface); display: grid; place-content: center;
+  }
+  .opt input[type=radio] { border-radius: 50%; }
+  .opt input[type=checkbox] { border-radius: 5px; }
+  .opt input:checked { border-color: var(--rw-primary); background: var(--rw-primary); }
+  .opt input[type=radio]:checked::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--rw-on-primary); }
+  .opt input[type=checkbox]:checked::after { content: ""; width: 10px; height: 6px; border: solid var(--rw-on-primary); border-width: 0 0 2.5px 2.5px; transform: translateY(-1px) rotate(-45deg); }
+  .opt:has(input:checked) { border-color: var(--rw-primary); background: var(--rw-surface-alt); box-shadow: inset 0 0 0 1px var(--rw-primary); }
+  .opt:has(input:focus-visible) { outline: 3px solid var(--rw-focus); outline-offset: 2px; }
+  .opt input:focus-visible { outline: none; }
+  .opt .sec { font-size: var(--rw-text-sm); }
+
+  /* 0-10 */
+  .nps { display: grid; grid-template-columns: repeat(11, 1fr); gap: 6px; }
+  .nps .opt { justify-content: center; padding: 0; align-items: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .nps .opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .nps-ends { display: flex; justify-content: space-between; gap: var(--rw-space-4); margin-top: var(--rw-space-2); font-size: var(--rw-text-sm); color: var(--rw-text-muted); }
+  .nps-ends span:last-child { text-align: right; }
+  @media (max-width: 560px) { .nps { grid-template-columns: repeat(6, 1fr); } }
+
+  /* grid of rows (know-how) */
+  .mrow { padding: var(--rw-space-3) 0; border-top: 1px dashed var(--rw-border); }
+  .mrow:first-child { border-top: 0; padding-top: 0; }
+  .mrow > .rlabel { font-weight: 600; margin-bottom: var(--rw-space-2); }
+  .mrow .opts { grid-template-columns: repeat(3, 1fr); }
+  .mrow .opt { padding: 10px var(--rw-space-3); }
+  @media (max-width: 560px) { .mrow .opts { grid-template-columns: 1fr; } }
+
+  .rw-input { width: 100%; }
+  textarea.rw-input { min-height: 120px; padding: var(--rw-space-3) var(--rw-space-4); line-height: 1.5; resize: vertical; }
+
+  .nav { display: flex; gap: var(--rw-space-3); justify-content: space-between; align-items: center; margin-top: var(--rw-space-6); padding-top: var(--rw-space-5); border-top: 1px solid var(--rw-border); }
+  .nav .rw-btn--primary { margin-left: auto; }
+  .rw-btn { text-align: center; line-height: 1.25; padding-top: 10px; padding-bottom: 10px; }
+  .rw-btn:has(.sec) { flex-direction: column; gap: 2px; }
+  #app:focus { outline: none; }
+  .rw-btn .sec { color: inherit; opacity: .8; font-size: var(--rw-text-sm); font-weight: 500; }
+  @media (max-width: 480px) {
+    .nav { flex-direction: column-reverse; align-items: stretch; }
+    .nav .rw-btn { width: 100%; margin-left: 0; }
+  }
+
+  /* language picker */
+  .welcome { padding-top: var(--rw-space-5); }
+  .welcome h1 { font: 600 var(--rw-text-3xl)/1.15 var(--rw-font-display); margin: 0 0 var(--rw-space-4); letter-spacing: -.01em; }
+  .welcome h1 span { display: block; }
+  .welcome h1 span + span { font-size: var(--rw-text-xl); color: var(--rw-text-muted); margin-top: var(--rw-space-2); }
+  .welcome .lead { margin: 0 0 var(--rw-space-6); max-width: var(--rw-measure); }
+  .welcome .lead span { display: block; }
+  .welcome .lead span + span { color: var(--rw-text-muted); margin-top: 4px; }
+  .lang-pick { display: grid; gap: var(--rw-space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  .lang-pick button {
+    min-height: 88px; border: 1px solid var(--rw-border-strong); border-radius: var(--rw-radius-md); background: var(--rw-surface);
+    color: var(--rw-text); cursor: pointer; font: 600 var(--rw-text-xl)/1.2 var(--rw-font-ui); padding: var(--rw-space-4);
+    transition: background var(--rw-dur-fast) var(--rw-ease);
+  }
+  .lang-pick button small { display: block; font-weight: 400; font-size: var(--rw-text-sm); color: var(--rw-text-muted); margin-top: 6px; }
+  .lang-pick button:hover { background: var(--rw-surface-alt); border-color: var(--rw-accent); }
+  .facts { margin: var(--rw-space-6) 0 0; padding: 0; list-style: none; display: grid; gap: var(--rw-space-3); color: var(--rw-text-muted); font-size: var(--rw-text-sm); }
+  .facts li { display: flex; gap: var(--rw-space-3); align-items: flex-start; }
+  .facts svg { width: 20px; height: 20px; flex: none; stroke: var(--rw-text-accent); fill: none; stroke-width: 1.8; margin-top: 2px; }
+
+  /* review page: the one gold double-hairline frame on the form */
+  .rw-hallmark { padding: var(--rw-space-5); }
+  .rw-hallmark h2 { font: 600 var(--rw-text-2xl)/1.2 var(--rw-font-display); margin: 0 0 var(--rw-space-3); }
+  .stars { display: flex; gap: 4px; margin-bottom: var(--rw-space-3); }
+  .stars svg { width: 26px; height: 26px; fill: var(--rw-accent); }
+  .draft-wrap { margin-top: var(--rw-space-4); }
+  .draft-wrap label { font-weight: 600; display: block; margin-bottom: 6px; }
+  .review-actions { display: flex; flex-wrap: wrap; gap: var(--rw-space-3); margin-top: var(--rw-space-4); align-items: center; }
+  .review-actions .rw-btn--secondary { border-color: var(--rw-accent); border-width: 2px; }
+  .copied { display: none; align-items: center; gap: 6px; color: var(--rw-ok); font-weight: 600; font-size: var(--rw-text-sm); }
+  .copied.show { display: flex; }
+  .copied svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.4; flex: none; }
+  .policy { font-size: var(--rw-text-sm); color: var(--rw-text-muted); margin: var(--rw-space-4) 0 0; }
+
+  .thanks { text-align: left; padding-top: var(--rw-space-6); }
+  .thanks .ok { display: inline-flex; align-items: center; gap: 8px; color: var(--rw-ok); background: var(--rw-ok-bg); padding: 6px 14px; border-radius: var(--rw-radius-pill); font-weight: 600; margin-bottom: var(--rw-space-4); }
+  .thanks .ok svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.4; }
+  .thanks h2 { font: 600 var(--rw-text-2xl)/1.2 var(--rw-font-display); margin: 0 0 var(--rw-space-3); }
+
+  footer { text-align: center; font-size: var(--rw-text-sm); color: var(--rw-text-muted); padding: 0 var(--rw-space-4) var(--rw-space-6); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body class="rw">
+<div class="rw-sample-banner" id="previewBanner" hidden>SAMPLE DATA ONLY. Preview copy: answers stay on this device and are not sent.</div>
+<header class="rw-topbar">
+  <img class="rw-logo rw-logo--light" src="img/richwealth-logo-en.svg" alt="Richwealth" width="6957" height="2750">
+  <img class="rw-logo rw-logo--dark" src="img/richwealth-logo-en-white.svg" alt="Richwealth" width="6957" height="2750">
+  <span class="rw-spacer"></span>
+  <div class="tools">
+    <div class="rw-seg" role="group" aria-label="Language" id="langSeg" hidden>
+      <button type="button" data-lang="gu" lang="gu">ગુજરાતી</button>
+      <button type="button" data-lang="hi" lang="hi">हिन्दी</button>
+      <button type="button" data-lang="en">English</button>
+    </div>
+    <div class="rw-seg" role="group" aria-label="Text size">
+      <button type="button" data-size="normal" aria-pressed="true">A</button>
+      <button type="button" data-size="large" aria-pressed="false">A+</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="app" tabindex="-1"></main>
+<footer>Richwealth. Your answers go only to the founders' office.</footer>
+
+<script src="questions.js"></script>
+<script>
+/* Where answers are sent. Empty = preview mode (kept on this device only).
+   After the Apps Script web app is deployed, paste its /exec URL here. */
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbx9Mp-ZVFmN_5N9EiPRz6ovK7dm5xlmEVWhcz4utm9gs-jbi6pyGIEalHfQtozS_7g_/exec';
+
+const SECOND = { gu: 'hi', en: 'hi', hi: 'en' };   // chosen language → language shown beneath
+const STORE = 'rw_client_feedback_v1';
+
+const UI = {
+  part:      { en: 'Part {n} of {t}', gu: 'ભાગ {n} / {t}', hi: 'भाग {n} / {t}' },
+  back:      { en: 'Back', gu: 'પાછળ', hi: 'पीछे' },
+  next:      { en: 'Continue to {s}', gu: 'આગળ: {s}', hi: 'आगे: {s}' },
+  toReview:  { en: 'Continue to the review page', gu: 'આગળ: રિવ્યૂ પેજ', hi: 'आगे: रिव्यू पेज' },
+  send:      { en: 'Send my feedback', gu: 'મારો પ્રતિભાવ મોકલો', hi: 'मेरी राय भेजें' },
+  sending:   { en: 'Sending…', gu: 'મોકલાઈ રહ્યું છે…', hi: 'भेजा जा रहा है…' },
+  required:  { en: 'Required', gu: 'જરૂરી', hi: 'ज़रूरी' },
+  errPick:   { en: 'Please choose an answer to continue.', gu: 'આગળ વધવા કૃપા કરી એક જવાબ પસંદ કરો.', hi: 'आगे बढ़ने के लिए कृपया एक जवाब चुनें।' },
+  errRows:   { en: 'Please choose one answer in every row.', gu: 'કૃપા કરી દરેક લાઇનમાં એક જવાબ પસંદ કરો.', hi: 'कृपया हर पंक्ति में एक जवाब चुनें।' },
+  errPhone:  { en: 'Please enter a 10-digit mobile number, or leave it blank.', gu: 'કૃપા કરી 10 આંકડાનો મોબાઇલ નંબર લખો, અથવા ખાલી રાખો.', hi: 'कृपया 10 अंकों का मोबाइल नंबर लिखें, या खाली छोड़ें।' },
+  revTitle:  { en: 'Please share your experience on Google', gu: 'કૃપા કરી Google પર તમારો અનુભવ શેર કરો', hi: 'कृपया Google पर अपना अनुभव साझा करें' },
+  revIntro:  { en: 'A few honest words from you help other families trust us the way you did. If you already wrote a review, you can update it or keep it as it is.',
+               gu: 'તમારા થોડા સાચા શબ્દો બીજા પરિવારોને એ જ રીતે ભરોસો કરવામાં મદદ કરે છે જેમ તમે કર્યો. જો તમે પહેલેથી રિવ્યૂ લખ્યો છે, તો તેને અપડેટ કરી શકો અથવા એમ જ રાખી શકો.',
+               hi: 'आपके कुछ सच्चे शब्द दूसरे परिवारों को वैसे ही भरोसा करने में मदद करते हैं जैसे आपने किया। अगर आपने पहले से रिव्यू लिखा है, तो उसे अपडेट कर सकते हैं या वैसा ही रख सकते हैं।' },
+  revTick:   { en: 'Tick what is true for you. We will put it together as a draft.', gu: 'તમારા માટે જે સાચું હોય તેના પર ટિક કરો. અમે તેનો ડ્રાફ્ટ બનાવી આપીશું.', hi: 'जो आपके लिए सच हो उस पर टिक करें। हम उसका ड्राफ़्ट बना देंगे।' },
+  revDraft:  { en: 'Your review (change anything you like)', gu: 'તમારો રિવ્યૂ (જે બદલવું હોય તે બદલો)', hi: 'आपका रिव्यू (जो बदलना हो बदलें)' },
+  revCopy:   { en: 'Copy my review and open Google', gu: 'મારો રિવ્યૂ કૉપી કરો અને Google ખોલો', hi: 'मेरा रिव्यू कॉपी करें और Google खोलें' },
+  revOpen:   { en: 'Open Google reviews', gu: 'Google રિવ્યૂ ખોલો', hi: 'Google रिव्यू खोलें' },
+  revCopied: { en: 'Copied. On Google, choose the stars, paste your text, post it, then come back to this page.', gu: 'કૉપી થઈ ગયું. Google પર સ્ટાર પસંદ કરો, લખાણ પેસ્ટ કરો, પોસ્ટ કરો, પછી આ પેજ પર પાછા આવો.', hi: 'कॉपी हो गया। Google पर स्टार चुनें, टेक्स्ट पेस्ट करें, पोस्ट करें, फिर इस पेज पर वापस आएँ।' },
+  revStatus: { en: 'Where are you with your Google review?', gu: 'તમારો Google રિવ્યૂ કઈ સ્થિતિમાં છે?', hi: 'आपका Google रिव्यू किस स्थिति में है?' },
+  revPolicy: { en: 'Please write only what you have experienced yourself. Every client sees this page, whatever their feedback.', gu: 'કૃપા કરી ફક્ત તમારો પોતાનો અનુભવ લખો. પ્રતિભાવ ગમે તે હોય, દરેક ક્લાયન્ટ આ પેજ જુએ છે.', hi: 'कृपया केवल अपना खुद का अनुभव लिखें। राय कुछ भी हो, हर क्लाइंट यह पेज देखता है।' },
+  thanksT:   { en: 'Thank you for your time', gu: 'તમારા સમય બદલ આભાર', hi: 'आपके समय के लिए धन्यवाद' },
+  thanksOk:  { en: 'Feedback sent', gu: 'પ્રતિભાવ મોકલાયો', hi: 'राय भेजी गई' },
+  thanksB:   { en: 'Your answers have reached the founders\' office. If you asked for a call, we will call you within 3 working days.', gu: 'તમારા જવાબો સ્થાપકોની ઑફિસ સુધી પહોંચી ગયા છે. જો તમે ફોન માંગ્યો હોય, તો 3 કામકાજના દિવસમાં ફોન કરીશું.', hi: 'आपके जवाब संस्थापकों के कार्यालय तक पहुँच गए हैं। अगर आपने कॉल माँगी है, तो हम 3 कामकाजी दिनों में कॉल करेंगे।' },
+  failT:     { en: 'Your answers could not be sent. Check your internet connection and press "Send my feedback" again. Your answers are saved on this phone.', gu: 'તમારા જવાબો મોકલી શકાયા નહીં. ઇન્ટરનેટ તપાસો અને ફરી "મારો પ્રતિભાવ મોકલો" દબાવો. જવાબો આ ફોનમાં સાચવેલા છે.', hi: 'आपके जवाब भेजे नहीं जा सके। इंटरनेट जाँचें और फिर से "मेरी राय भेजें" दबाएँ। जवाब इस फ़ोन में सहेजे हैं।' },
+};
+
+const ICON = {
+  alert: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>',
+  check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  lock:  '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  chat:  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+  star:  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z"/></svg>',
+};
+
+/* ---------------- state ---------------- */
+let S = { lang: null, step: 0, a: {}, review: [], draft: '', draftEdited: false };
+try { const saved = JSON.parse(localStorage.getItem(STORE) || 'null'); if (saved && saved.a) S = Object.assign(S, saved); } catch (e) {}
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} };
+const src = new URLSearchParams(location.search).get('src') || '';
+const isPreview = !ENDPOINT || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:';
+document.getElementById('previewBanner').hidden = !isPreview;
+
+const TOTAL = SECTIONS.length + 1;               // sections + review page
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const t = (o, vars) => { let s = o[S.lang] ?? o.en; for (const k in (vars || {})) s = s.replace('{' + k + '}', vars[k]); return s; };
+const t2 = (o, vars) => { let s = o[SECOND[S.lang]] ?? o.en; for (const k in (vars || {})) s = s.replace('{' + k + '}', vars[k]); return s; };
+/* bilingual HTML: chosen language, then second language beneath */
+const B = (o, vars, suffix) => `<span class="pri">${esc(t(o, vars))}${suffix || ''}</span><span class="sec" lang="${SECOND[S.lang]}">${esc(t2(o, vars))}</span>`;
+
+const visible = q => !q.showIf || [].concat(S.a[q.showIf.q] || []).some(v => q.showIf.in.includes(String(v)));
+
+/* ---------------- render ---------------- */
+const app = document.getElementById('app');
+
+function render(focusTop) {
+  document.documentElement.lang = S.lang || 'en';
+  document.getElementById('langSeg').hidden = !S.lang;
+  document.querySelectorAll('#langSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === S.lang)));
+  if (!S.lang) app.innerHTML = welcome();
+  else if (S.step === 'done') app.innerHTML = thanks();
+  else if (S.step >= SECTIONS.length) app.innerHTML = reviewPage();
+  else app.innerHTML = sectionPage(SECTIONS[S.step]);
+  bind();
+  if (focusTop) { window.scrollTo(0, 0); app.focus({ preventScroll: true }); }
+}
+
+function welcome() {
+  return `<section class="welcome">
+    <h1><span>Your feedback, read by the founders</span><span lang="gu">તમારો પ્રતિભાવ, સ્થાપકો જાતે વાંચે છે</span><span lang="hi">आपकी राय, संस्थापक खुद पढ़ते हैं</span></h1>
+    <p class="lead"><span>Choose the language you are most comfortable in. Every question also shows a second language beneath it.</span>
+      <span lang="gu">તમને સૌથી વધુ ફાવે તે ભાષા પસંદ કરો. દરેક પ્રશ્ન નીચે બીજી ભાષા પણ દેખાશે.</span>
+      <span lang="hi">जो भाषा आपको सबसे आसान लगे, वह चुनें। हर सवाल के नीचे दूसरी भाषा भी दिखेगी।</span></p>
+    <div class="lang-pick" role="group" aria-label="Choose language">
+      <button type="button" data-pick="gu" lang="gu">ગુજરાતી<small>નીચે हिन्दी</small></button>
+      <button type="button" data-pick="hi" lang="hi">हिन्दी<small>नीचे English</small></button>
+      <button type="button" data-pick="en">English<small>हिन्दी below</small></button>
+    </div>
+    <ul class="facts">
+      <li>${ICON.clock}<span>About 12 minutes. 8 short parts, then the Google review page. <span lang="gu">આશરે 12 મિનિટ.</span> <span lang="hi">लगभग 12 मिनट।</span></span></li>
+      <li>${ICON.lock}<span>Your RM does not see your answers. <span lang="gu">તમારા RM તમારા જવાબો જોઈ શકતા નથી.</span> <span lang="hi">आपके RM आपके जवाब नहीं देख सकते।</span></span></li>
+    </ul>
+  </section>`;
+}
+
+function progress(n) {
+  return `<div class="progress"><p>${esc(t(UI.part, { n, t: TOTAL }))}</p><div class="bar" role="progressbar" aria-valuemin="1" aria-valuemax="${TOTAL}" aria-valuenow="${n}"><i style="width:${(n / TOTAL) * 100}%"></i></div></div>`;
+}
+
+function sectionPage(sec) {
+  const n = S.step + 1;
+  const nextLabel = S.step + 1 < SECTIONS.length ? UI.next : UI.toReview;
+  const nextVars = S.step + 1 < SECTIONS.length ? { s: SECTIONS[S.step + 1].title[S.lang] } : {};
+  const nextVars2 = S.step + 1 < SECTIONS.length ? { s: SECTIONS[S.step + 1].title[SECOND[S.lang]] } : {};
+  return `${progress(n)}
+  <div class="section-head"><h2>${B(sec.title)}</h2>${sec.intro ? `<p class="intro">${B(sec.intro)}</p>` : ''}</div>
+  <form id="f" novalidate>${sec.qs.map(question).join('')}</form>
+  <div class="nav">
+    ${S.step > 0 ? `<button type="button" class="rw-btn rw-btn--secondary" data-act="back">${B(UI.back)}</button>` : `<button type="button" class="rw-btn rw-btn--secondary" data-act="lang">${B(UI.back)}</button>`}
+    <button type="button" class="rw-btn rw-btn--primary" data-act="next"><span class="pri">${esc(t(nextLabel, nextVars))}</span><span class="sec" lang="${SECOND[S.lang]}">${esc(t2(nextLabel, nextVars2))}</span></button>
+  </div>`;
+}
+
+function optList(q, opts, type, name, current, extraClass) {
+  const cur = [].concat(current ?? []).map(String);
+  return `<div class="opts ${extraClass || ''}" role="${type === 'radio' ? 'radiogroup' : 'group'}">${opts.map(o =>
+    `<label class="opt"><input type="${type}" name="${name}" value="${esc(o.v)}" ${cur.includes(String(o.v)) ? 'checked' : ''}><span>${B(o)}</span></label>`).join('')}</div>`;
+}
+
+function question(q) {
+  if (!visible(q)) return '';
+  const a = S.a[q.id];
+  const id = 'q_' + q.id;
+  let body = '';
+  if (q.type === 'single' || q.type === 'select') body = optList(q, q.opts, 'radio', q.id, a);
+  else if (q.type === 'scale') body = optList(q, q.opts, 'radio', q.id, a, 'scale');
+  else if (q.type === 'multi') body = optList(q, q.opts, 'checkbox', q.id, a);
+  else if (q.type === 'nps') {
+    body = `<div class="nps" role="radiogroup">${Array.from({ length: 11 }, (_, i) =>
+      `<label class="opt"><input type="radio" name="${q.id}" value="${i}" ${String(a) === String(i) ? 'checked' : ''} aria-label="${i}">${i}</label>`).join('')}</div>
+      <div class="nps-ends"><span>${B(q.low)}</span><span>${B(q.high)}</span></div>`;
+  } else if (q.type === 'matrix') {
+    const cur = a || {};
+    body = q.rows.map(r => `<div class="mrow"><div class="rlabel">${B(r)}</div>${optList(q, q.cols, 'radio', q.id + '__' + r.v, cur[r.v])}</div>`).join('');
+  } else if (q.type === 'text') {
+    body = `<input class="rw-input" id="${id}" name="${q.id}" type="text" value="${esc(a || '')}" ${q.inputmode ? `inputmode="${q.inputmode}"` : ''} ${q.autocomplete ? `autocomplete="${q.autocomplete}"` : ''}>`;
+  } else if (q.type === 'textarea') {
+    body = `<textarea class="rw-input" id="${id}" name="${q.id}" rows="4">${esc(a || '')}</textarea>`;
+  }
+  const isField = q.type === 'text' || q.type === 'textarea';
+  const labelTag = isField ? `label for="${id}"` : 'p';
+  const labelClose = isField ? 'label' : 'p';
+  const errText = q.type === 'matrix' ? UI.errRows : (q.id === 'mobile' ? UI.errPhone : UI.errPick);
+  return `<fieldset class="q" data-q="${q.id}" style="border:0;margin:0;min-width:0">
+    <${labelTag} class="label">${B(q.q, null, q.req ? ` <span class="req-mark" title="${esc(t(UI.required))}">*</span>` : '')}</${labelClose}>
+    ${q.hint ? `<p class="rw-hint">${B(q.hint)}</p>` : ''}
+    ${body}
+    <p class="err" role="alert">${ICON.alert}<span>${esc(t(errText))}</span></p>
+  </fieldset>`;
+}
+
+function composeDraft() {
+  return REVIEW_LINES.filter(l => S.review.includes(l.v)).map(l => l[S.lang]).join(' ');
+}
+
+function reviewPage() {
+  if (!S.draftEdited) S.draft = composeDraft();
+  return `${progress(TOTAL)}
+  <section class="rw-hallmark">
+    <div class="stars" aria-hidden="true">${ICON.star.repeat(5)}</div>
+    <h2>${B(UI.revTitle)}</h2>
+    <p>${B(UI.revIntro)}</p>
+    <fieldset class="q" style="border:0;margin:0;min-width:0;padding-top:var(--rw-space-3)">
+      <p class="label">${B(UI.revTick)}</p>
+      <div class="opts" role="group">${REVIEW_LINES.map(o =>
+        `<label class="opt"><input type="checkbox" name="review_lines" value="${o.v}" ${S.review.includes(o.v) ? 'checked' : ''}><span>${B(o)}</span></label>`).join('')}</div>
+    </fieldset>
+    <div class="draft-wrap">
+      <label for="draft">${B(UI.revDraft)}</label>
+      <textarea class="rw-input" id="draft" rows="5">${esc(S.draft)}</textarea>
+    </div>
+    <div class="review-actions">
+      <button type="button" class="rw-btn rw-btn--secondary" data-act="copy">${B(UI.revCopy)}</button>
+      <p class="copied" id="copied" role="status">${ICON.check}<span>${esc(t(UI.revCopied))}</span></p>
+    </div>
+    <p class="policy">${B(UI.revPolicy)}</p>
+  </section>
+  <form id="f" novalidate>
+    <fieldset class="q" data-q="review_status" style="border:0;margin:0;min-width:0;padding-top:var(--rw-space-6)">
+      <p class="label">${B(UI.revStatus)}</p>
+      ${optList(null, REVIEW_STATUS, 'radio', 'review_status', S.a.review_status)}
+    </fieldset>
+  </form>
+  <p class="err" id="sendErr" role="alert" style="display:none">${ICON.alert}<span>${esc(t(UI.failT))}</span></p>
+  <div class="nav">
+    <button type="button" class="rw-btn rw-btn--secondary" data-act="back">${B(UI.back)}</button>
+    <button type="button" class="rw-btn rw-btn--primary" data-act="send">${B(UI.send)}</button>
+  </div>`;
+}
+
+function thanks() {
+  const reviewed = ['new', 'updated', 'same'].includes(S.a.review_status);
+  return `<section class="thanks">
+    <p class="ok">${ICON.check}<span>${esc(t(UI.thanksOk))}</span></p>
+    <h2>${B(UI.thanksT)}</h2>
+    <p>${B(UI.thanksB)}</p>
+    ${reviewed ? '' : `<p style="margin-top:var(--rw-space-5)"><a class="rw-btn rw-btn--secondary" href="${GOOGLE_REVIEW_URL}" target="_blank" rel="noopener">${B(UI.revOpen)}</a></p>`}
+  </section>`;
+}
+
+/* ---------------- behaviour ---------------- */
+function collect() {
+  const f = document.getElementById('f');
+  if (!f) return;
+  const sec = SECTIONS[S.step];
+  if (sec) sec.qs.forEach(q => {
+    if (!visible(q)) return;
+    if (q.type === 'multi') S.a[q.id] = [...f.querySelectorAll(`input[name="${q.id}"]:checked`)].map(i => i.value);
+    else if (q.type === 'matrix') { const m = {}; q.rows.forEach(r => { const c = f.querySelector(`input[name="${q.id}__${r.v}"]:checked`); if (c) m[r.v] = c.value; }); S.a[q.id] = m; }
+    else if (q.type === 'text' || q.type === 'textarea') { const el = f.querySelector(`[name="${q.id}"]`); S.a[q.id] = el ? el.value.trim() : ''; }
+    else { const c = f.querySelector(`input[name="${q.id}"]:checked`); if (c) S.a[q.id] = c.value; }
+  });
+  const rs = f.querySelector('input[name="review_status"]:checked'); if (rs) S.a.review_status = rs.value;
+  save();
+}
+
+function validate() {
+  const sec = SECTIONS[S.step];
+  let first = null;
+  sec.qs.forEach(q => {
+    if (!visible(q)) return;
+    const el = app.querySelector(`[data-q="${q.id}"]`);
+    const v = S.a[q.id];
+    let ok = true;
+    if (q.id === 'mobile' && v) ok = /^\+?[0-9 ]{10,15}$/.test(v) && v.replace(/\D/g, '').length >= 10;
+    else if (q.req) {
+      if (q.type === 'matrix') ok = q.rows.every(r => v && v[r.v]);
+      else if (q.type === 'multi') ok = Array.isArray(v) && v.length > 0;
+      else ok = v !== undefined && v !== '';
+    }
+    el.classList.toggle('invalid', !ok);
+    if (!ok && !first) first = el;
+  });
+  if (first) { first.scrollIntoView({ block: 'center' }); const i = first.querySelector('input,textarea'); if (i) i.focus({ preventScroll: true }); }
+  return !first;
+}
+
+function bind() {
+  app.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { S.lang = b.dataset.pick; S.step = S.step === 'done' ? 0 : S.step; save(); render(true); });
+  const f = document.getElementById('f');
+  if (f) f.addEventListener('change', e => {
+    collect();
+    const fs = e.target.closest('.q'); if (fs) fs.classList.remove('invalid');
+    // re-render only when a follow-up question depends on this answer
+    const name = e.target.name;
+    if (SECTIONS[S.step] && SECTIONS[S.step].qs.some(q => q.showIf && q.showIf.q === name)) {
+      const y = window.scrollY; render(false); window.scrollTo(0, y);
+    }
+  });
+  app.querySelectorAll('input[name="review_lines"]').forEach(cb => cb.onchange = () => {
+    S.review = [...app.querySelectorAll('input[name="review_lines"]:checked')].map(i => i.value);
+    if (!S.draftEdited) { S.draft = composeDraft(); document.getElementById('draft').value = S.draft; }
+    save();
+  });
+  const d = document.getElementById('draft');
+  if (d) d.oninput = () => { S.draft = d.value; S.draftEdited = d.value.trim() !== '' && d.value !== composeDraft(); save(); };
+
+  app.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
+    const act = b.dataset.act;
+    if (act === 'lang') { S.lang = null; save(); render(true); }
+    if (act === 'back') { collect(); S.step = Math.max(0, S.step - 1); save(); render(true); }
+    if (act === 'next') { collect(); if (validate()) { S.step++; save(); render(true); } }
+    if (act === 'copy') copyAndOpen();
+    if (act === 'send') { collect(); send(b); }
+  });
+}
+
+async function copyAndOpen() {
+  const text = document.getElementById('draft').value;
+  const win = window.open(GOOGLE_REVIEW_URL, '_blank', 'noopener');
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) { const d = document.getElementById('draft'); d.select(); try { document.execCommand('copy'); } catch (_) {} }
+  document.getElementById('copied').classList.add('show');
+  if (!win) location.href = GOOGLE_REVIEW_URL;
+}
+
+async function send(btn) {
+  const payload = {
+    submitted_at: new Date().toISOString(), lang: S.lang, src,
+    answers: S.a, review_lines: S.review, review_draft: S.draft,
+    ua: navigator.userAgent.slice(0, 160),
+  };
+  btn.disabled = true; btn.innerHTML = B(UI.sending);
+  try {
+    if (ENDPOINT && !isPreview) {
+      await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+    } else {
+      const box = JSON.parse(localStorage.getItem(STORE + '_outbox') || '[]'); box.push(payload);
+      localStorage.setItem(STORE + '_outbox', JSON.stringify(box));
+      console.info('Preview mode: feedback kept on this device', payload);
+    }
+    const lang = S.lang, rs = S.a.review_status;
+    S = { lang, step: 'done', a: { review_status: rs }, review: [], draft: '', draftEdited: false };
+    try { localStorage.removeItem(STORE); } catch (e) {}
+    render(true);
+  } catch (e) {
+    document.getElementById('sendErr').style.display = 'flex';
+    btn.disabled = false; btn.innerHTML = B(UI.send);
+  }
+}
+
+/* text size */
+document.querySelectorAll('[data-size]').forEach(b => b.onclick = () => {
+  document.documentElement.dataset.size = b.dataset.size;
+  document.querySelectorAll('[data-size]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  try { localStorage.setItem('rw_size', b.dataset.size); } catch (e) {}
+});
+try { const sz = localStorage.getItem('rw_size'); if (sz) document.querySelector(`[data-size="${sz}"]`).click(); } catch (e) {}
+
+/* language switch in the top bar keeps your answers */
+document.querySelectorAll('#langSeg button').forEach(b => b.onclick = () => { collect(); S.lang = b.dataset.lang; save(); render(false); });
+
+render(false);
+</script>
+</body>
+</html>
