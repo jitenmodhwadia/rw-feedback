@@ -94,11 +94,9 @@ const SECTIONS = [
       hi: 'RM वह व्यक्ति हैं जिन्हें आपका ध्यान रखना है: कॉल, जानकारी, पेआउट और नए प्लान में मदद। कृपया सच बताइए। इससे हम आपका और अच्छा ध्यान रख पाएँगे।',
     },
     qs: [
-      { id: 'rm_name', type: 'select', req: true,
-        q: { en: 'Who is your RM at Richwealth?', gu: 'Richwealth માં તમારા RM કોણ છે?', hi: 'Richwealth में आपके RM कौन हैं?' },
-        opts: RM_LIST },
-      { id: 'rm_other', type: 'text', showIf: { q: 'rm_name', in: ['other'] },
-        q: { en: 'Please write your RM\'s name', gu: 'કૃપા કરી તમારા RM નું નામ લખો', hi: 'कृपया अपने RM का नाम लिखें' } },
+      { id: 'rm_name', type: 'text', autocomplete: 'off',
+        q: { en: 'What is the name of your RM at Richwealth?', gu: 'Richwealth માં તમારા RM નું નામ શું છે?', hi: 'Richwealth में आपके RM का नाम क्या है?' },
+        hint: { en: 'Write it only if you remember. You can leave this empty.', gu: 'યાદ હોય તો જ લખો. ખાલી પણ છોડી શકો છો.', hi: 'याद हो तो ही लिखें। खाली भी छोड़ सकते हैं।' } },
       { id: 'rm_freq', type: 'single', req: true,
         q: { en: 'How often does your RM contact you?', gu: 'તમારા RM તમારો કેટલી વાર સંપર્ક કરે છે?', hi: 'आपके RM आपसे कितनी बार संपर्क करते हैं?' },
         opts: [
