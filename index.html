@@ -188,7 +188,12 @@ const UI = {
   required:  { en: 'Required', gu: 'જરૂરી', hi: 'ज़रूरी' },
   errPick:   { en: 'Please choose an answer to continue.', gu: 'આગળ વધવા કૃપા કરી એક જવાબ પસંદ કરો.', hi: 'आगे बढ़ने के लिए कृपया एक जवाब चुनें।' },
   errRows:   { en: 'Please choose one answer in every row.', gu: 'કૃપા કરી દરેક લાઇનમાં એક જવાબ પસંદ કરો.', hi: 'कृपया हर पंक्ति में एक जवाब चुनें।' },
-  errPhone:  { en: 'Please enter a 10-digit mobile number, or leave it blank.', gu: 'કૃપા કરી 10 આંકડાનો મોબાઇલ નંબર લખો, અથવા ખાલી રાખો.', hi: 'कृपया 10 अंकों का मोबाइल नंबर लिखें, या खाली छोड़ें।' },
+  errPhone:  { en: 'Please enter your 10-digit mobile number.', gu: 'કૃપા કરી તમારો 10 આંકડાનો મોબાઇલ નંબર લખો.', hi: 'कृपया अपना 10 अंकों का मोबाइल नंबर लिखें।' },
+  errText:   { en: 'Please fill this in to continue.', gu: 'આગળ વધવા કૃપા કરી આ ભરો.', hi: 'आगे बढ़ने के लिए कृपया यह भरें।' },
+  errNotFound: { en: 'This number is not in our client records. Please enter the mobile number you gave Richwealth when you invested.', gu: 'આ નંબર અમારા ક્લાયન્ટ રેકોર્ડમાં નથી. રોકાણ વખતે Richwealth ને આપેલો મોબાઇલ નંબર લખો.', hi: 'यह नंबर हमारे क्लाइंट रिकॉर्ड में नहीं है। निवेश के समय Richwealth को दिया गया मोबाइल नंबर लिखें।' },
+  errDone:   { en: 'Feedback has already been sent from this number. Thank you.', gu: 'આ નંબર પરથી પ્રતિભાવ પહેલેથી મોકલાઈ ગયો છે. આભાર.', hi: 'इस नंबर से राय पहले ही भेजी जा चुकी है। धन्यवाद।' },
+  errCheck:  { en: 'We could not check your number. Check your internet connection and try again.', gu: 'અમે તમારો નંબર ચકાસી શક્યા નહીં. ઇન્ટરનેટ તપાસો અને ફરી પ્રયાસ કરો.', hi: 'हम आपका नंबर जाँच नहीं पाए। इंटरनेट जाँचें और फिर से कोशिश करें।' },
+  checking:  { en: 'Checking your number…', gu: 'તમારો નંબર ચકાસી રહ્યા છીએ…', hi: 'आपका नंबर जाँच रहे हैं…' },
   revTitle:  { en: 'Please share your experience on Google', gu: 'કૃપા કરી Google પર તમારો અનુભવ શેર કરો', hi: 'कृपया Google पर अपना अनुभव साझा करें' },
   revIntro:  { en: 'A few honest words from you help other families trust us the way you did. If you already wrote a review, you can update it or keep it as it is.',
                gu: 'તમારા થોડા સાચા શબ્દો બીજા પરિવારોને એ જ રીતે ભરોસો કરવામાં મદદ કરે છે જેમ તમે કર્યો. જો તમે પહેલેથી રિવ્યૂ લખ્યો છે, તો તેને અપડેટ કરી શકો અથવા એમ જ રાખી શકો.',
@@ -216,7 +221,7 @@ const ICON = {
 };
 
 /* ---------------- state ---------------- */
-let S = { lang: null, step: 0, a: {}, review: [], draft: '', draftEdited: false };
+let S = { lang: null, step: 0, a: {}, review: [], draft: '', draftEdited: false, v: null };
 try { const saved = JSON.parse(localStorage.getItem(STORE) || 'null'); if (saved && saved.a) S = Object.assign(S, saved); } catch (e) {}
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} };
 const src = new URLSearchParams(location.search).get('src') || '';
@@ -230,7 +235,9 @@ const t2 = (o, vars) => { let s = o[SECOND[S.lang]] ?? o.en; for (const k in (va
 /* bilingual HTML: chosen language, then second language beneath */
 const B = (o, vars, suffix) => `<span class="pri">${esc(t(o, vars))}${suffix || ''}</span><span class="sec" lang="${SECOND[S.lang]}">${esc(t2(o, vars))}</span>`;
 
-const visible = q => !q.showIf || [].concat(S.a[q.showIf.q] || []).some(v => q.showIf.in.includes(String(v)));
+const visible = q => (!q.priveOnly || !!(S.v && S.v.prive)) &&
+  (!q.showIf || [].concat(S.a[q.showIf.q] || []).some(v => q.showIf.in.includes(String(v))));
+const mob10 = v => { const d = String(v || '').replace(/\D/g, ''); return d.length >= 10 ? d.slice(-10) : ''; };
 
 /* ---------------- render ---------------- */
 const app = document.getElementById('app');
@@ -312,7 +319,7 @@ function question(q) {
   const isField = q.type === 'text' || q.type === 'textarea';
   const labelTag = isField ? `label for="${id}"` : 'p';
   const labelClose = isField ? 'label' : 'p';
-  const errText = q.type === 'matrix' ? UI.errRows : (q.id === 'mobile' ? UI.errPhone : UI.errPick);
+  const errText = q.type === 'matrix' ? UI.errRows : (q.id === 'mobile' ? UI.errPhone : (q.type === 'text' || q.type === 'textarea' ? UI.errText : UI.errPick));
   return `<fieldset class="q" data-q="${q.id}" style="border:0;margin:0;min-width:0">
     <${labelTag} class="label">${B(q.q, null, q.req ? ` <span class="req-mark" title="${esc(t(UI.required))}">*</span>` : '')}</${labelClose}>
     ${q.hint ? `<p class="rw-hint">${B(q.hint)}</p>` : ''}
@@ -394,7 +401,7 @@ function validate() {
     const el = app.querySelector(`[data-q="${q.id}"]`);
     const v = S.a[q.id];
     let ok = true;
-    if (q.id === 'mobile' && v) ok = /^\+?[0-9 ]{10,15}$/.test(v) && v.replace(/\D/g, '').length >= 10;
+    if (q.id === 'mobile') ok = /^\+?[0-9 \-]{10,16}$/.test(v || '') && /^[6-9]/.test(mob10(v));
     else if (q.req) {
       if (q.type === 'matrix') ok = q.rows.every(r => v && v[r.v]);
       else if (q.type === 'multi') ok = Array.isArray(v) && v.length > 0;
@@ -431,10 +438,30 @@ function bind() {
     const act = b.dataset.act;
     if (act === 'lang') { S.lang = null; save(); render(true); }
     if (act === 'back') { collect(); S.step = Math.max(0, S.step - 1); save(); render(true); }
-    if (act === 'next') { collect(); if (validate()) { S.step++; save(); render(true); } }
+    if (act === 'next') { collect(); if (validate()) next(b); }
     if (act === 'copy') copyAndOpen();
     if (act === 'send') { collect(); send(b); }
   });
+}
+
+/* Part 1: the mobile number must be in the client master (checked by the backend), once per number. */
+async function next(btn) {
+  if (S.step === 0) {
+    const m = mob10(S.a.mobile);
+    if (!S.v || S.v.m !== m) {
+      const fs = app.querySelector('[data-q="mobile"]');
+      const showErr = msg => { fs.querySelector('.err span').textContent = t(msg); fs.classList.add('invalid'); fs.scrollIntoView({ block: 'center' }); };
+      const label = btn.innerHTML; btn.disabled = true; btn.innerHTML = B(UI.checking);
+      try {
+        const r = await fetch(ENDPOINT + '?action=check&m=' + encodeURIComponent(m)).then(x => x.json());
+        if (!r.ok) { showErr(UI.errNotFound); return; }
+        if (r.done) { showErr(UI.errDone); return; }
+        S.v = { m, prive: !!r.prive };
+      } catch (e) { showErr(UI.errCheck); return; }
+      finally { btn.disabled = false; btn.innerHTML = label; }
+    }
+  }
+  S.step++; save(); render(true);
 }
 
 async function copyAndOpen() {
@@ -449,7 +476,7 @@ async function copyAndOpen() {
 async function send(btn) {
   const payload = {
     submitted_at: new Date().toISOString(), lang: S.lang, src,
-    answers: S.a, review_lines: S.review, review_draft: S.draft,
+    answers: Object.assign({}, S.a, { mobile: (S.v && S.v.m) || mob10(S.a.mobile) }), review_lines: S.review, review_draft: S.draft,
     ua: navigator.userAgent.slice(0, 160),
   };
   btn.disabled = true; btn.innerHTML = B(UI.sending);
@@ -462,7 +489,7 @@ async function send(btn) {
       console.info('Preview mode: feedback kept on this device', payload);
     }
     const lang = S.lang, rs = S.a.review_status;
-    S = { lang, step: 'done', a: { review_status: rs }, review: [], draft: '', draftEdited: false };
+    S = { lang, step: 'done', a: { review_status: rs }, review: [], draft: '', draftEdited: false, v: null };
     try { localStorage.removeItem(STORE); } catch (e) {}
     render(true);
   } catch (e) {
